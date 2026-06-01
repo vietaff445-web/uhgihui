@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Video & Voice Creative Studio</title>
+    <script id="sandbox-fetch-override-patch">
+      // Patch to support overriding/decorating window.fetch in environments where it is getter-only by default
+      try {
+        (function() {
+          var descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+          if (!descriptor || descriptor.configurable) {
+            var fallback = window.fetch;
+            var currentVal = fallback;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function() {
+                return currentVal;
+              },
+              set: function(newValue) {
+                currentVal = newValue;
+              }
+            });
+          }
+        })();
+      } catch (err) {
+        console.warn('Sandbox fetch override patch warning:', err);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

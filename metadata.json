@@ -1,0 +1,10 @@
+{
+  "name": "AI Video & Voice Creative Studio",
+  "description": "Create AI video presenters, virtual avatars, and cloned voice overs in Vietnamese and English.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
